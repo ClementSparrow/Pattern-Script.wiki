@@ -98,9 +98,9 @@ But sometimes you want things to go in different layers, and you can use another
 
 It will generate three collisions layers (one for each value of `Charge`), so that it's equivalent to:
 
-    Player:Positive Charge:Positive
-    Player:Negative Charge:Negative
-    Player:Neutral  Charge:Neutral
+    Player:Positive Crate:Positive
+    Player:Negative Crate:Negative
+    Player:Neutral  Crate:Neutral
 
 
 # Mappings
