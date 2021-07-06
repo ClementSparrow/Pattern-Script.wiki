@@ -134,8 +134,8 @@ The expansion of rules with rule parameters writes a new rule for every value of
 
 gets expanded as:
 
-    [Crate:Positive Swap] -> [Crate:Negative]
-    + [Crate:Negative Swap] -> [Crate:Positive]
+    [Crate:Positive] -> [Crate:Negative]
+    + [Crate:Negative] -> [Crate:Positive]
 
 Because the mapping `OpposedPolarity` is defined as:
 
