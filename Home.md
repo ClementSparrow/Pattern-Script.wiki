@@ -8,7 +8,9 @@ Until I make a real documentation, here is a short description of what Pattern:S
 - It works mostly as a preprocessor or template system, generating new rules and sprites so that you don't have to do it manually.
 - It brings three new main features: _rule parameters_, _tags_, and _mappings_, and a few useful features like _sprite copy and transformations_ and _debug support_.
 
-# Rule parameters
+# Additions to the language
+
+## Rule parameters
 
 This new feature solves a very common PuzzleScript issue, but also brings more possibilities when used in conjunction with tags and mappings. So, let's say you have defined a "property" like that:
 
@@ -47,11 +49,11 @@ would be extended as:
     right [ Object1 | Object2 ] -> [ | ]
 
 
-# Tags
+## Tags
 
 The next addition is _tags_. It's basically a way to make object attributes, or variants of objects following some external logic.
 
-## Declaring tags
+### Declaring tags
 
 You declare them in a `TAGS` section (by the way, sections can now be written in any order and split in multiple parts)
 So something like:
@@ -73,7 +75,7 @@ is equivalent to:
 
 The `directions` tag class is predefined. It provides the tags `up`, `right`, `down`, `left` as you would expect, but also has `horizontal` and `vertical` as sub-classes.
 
-## Tags in object names
+### Tags in object names
 
 You use _tags_ in objects names. So we can have `Player:Neutral`, `Player:Negative`, `Player:Positive` as objects.
 Internally, that's EXACTLY the same as writing `PlayerNeutral`, `PlayerNegative`, `PlayerPositive` without the `:` and without declaring the tags.
@@ -85,7 +87,7 @@ And `Player:Charge` gets automatically declared as a property too, i.e., it's as
 There are a few subtleties. First, `Player:Charge` declares all three types of players but marks them as implicitly declared, so that you can redeclare them explicitly after that. The goal is that you can provide a default palette and sprite for `Player:Charge`, then change the palette and sprite for a specific player object. You can also do the opposite: declare first an object like `Player:up` then use the builtin `directions` tag class to declare `Player:directions`. In an implicit declaration like that, the objects that have already been declared explicitly will not be redeclared. It is useful if you want to create the sprites for some direction of the player by copying and rotating the sprite for `Player:up` (see below for the copying of sprites).
 
 
-## Tags and collision layers
+### Tags and collision layers
 
 If you use something like `Player:Charge` in a collision layer, it will do as if `Player:Charge` was defined as the following property:
 
@@ -103,7 +105,7 @@ It will generate three collisions layers (one for each value of `Charge`), so th
     Player:Neutral  Crate:Neutral
 
 
-# Mappings
+## Mappings
 
 Mapping are some kind of simple functions that work on tags or objects. You declare them in a `MAPPINGS` section with a syntax like that:
 
@@ -143,7 +145,7 @@ Because the mapping `OpposedPolarity` is defined as:
     Positive Negative -> Negative Positive
 
 
-# Sprite copy and transformations
+## Sprite copy and transformations
 
 Another cool new feature is that you can define the sprite of an object as a copy of another, applying transformations to the sprite as you copy it.
 So for instance, a `Lava` sprite could be defined like this:
@@ -176,3 +178,114 @@ Here, I first defined the last step of the animation with a sprite (`Lava:Step5`
 You can use `shift:{direction}` to cycle the pixels of the sprite in the given direction, `-` and `|` for horizontal and vertical mirrors, and `rot:{direction}:{direction}` to rotate the sprite so that the first direction provided becomes the second direction after rotation. So, `rot:up:right` would define a 90° clockwise rotation, transforming an upward axis into a rightward one.
 
 You can write multiple transformations separated with spaces, they will be applied in the same order.
+
+# Interface and workflow improvements
+
+## Text editor
+
+- There is now a choice between the default dark mode and a new light mode (which needs to be improved).
+- Support for syntax coloring, autocompletion, and error signaling for the new syntax -> the autocompletion support needs to be improved and extended (e.g., to include tag mapping proposals), some errors are not signaled in the rules because they are only detected at compilation time rather than while parsing.
+
+## Level editor
+
+Two very useful features when there are transparent objects:
+
+- Hovering an object in the "palette" of the level editor will show the textual definition of that object,
+- Hovering a cell in the level will show the content of that cell as text, 
+
+## Verbose logging
+
+- the `verbose_logging` keyword in the preamble of the game is ignored and replaced with a toggle button in the top-left corner of the console.
+- When verbose logging is active, it will show the direction and rule parameters of the rules that are applied, as well as the coordinates of the cells that are matched (the coordinate of the first cell in each bracket of the rule). Hovering a cell coordinate with the mouse highlights the corresponding cell in the editor.
+
+## GitHub integration
+
+- new "save on cloud / update cloud" button to save the game as a private gist.
+
+# Broken, planned, and investigated features
+
+## Broken features
+
+- The puzzlescript.net website, and especially the gallery, is not supported anymore.
+- GitHub logging is slightly more complicated but should still do the work.
+- Game export is currently broken. I'm working on it. The reason is that I want to avoid having to run scripts each time I make a modification on the javascript files. I also want to export smaller games by pre-parsing them instead of putting the source code (with all its comments) in the game.
+
+## Planned features
+
+Note: the distinction between planned and investigated features is not exactly a clear cut.
+
+### Syntax
+
+- add a `PALETTE` section and/or commands to copy palettes from other objects.
+- add support for alpha channels in sprite colors
+- extend the `...` syntax as proposed here: https://github.com/increpare/PuzzleScript/pull/218/commits
+- extend the `message` syntax to add dimensions and position of a message box.
+
+### Editors
+
+- improve the layout of the level editor and its feature (e.g., add rows and columns in the middle of the level).
+
+### Engine
+
+- Provide an alternative to (or completely replace) text screens (menus and messages), to allow direct use of HTML+CSS formatting. The current system could be kept as an optional plugin. There is too much time lost in trying to center a message or skip a line!
+
+
+
+
+## Investigated features
+
+These are ideas that show in what direction I would like to take this project, but the best way to implement these ideas is not yet defined.
+
+### Syntax
+
+- It would be nice to package some rules and objects in some kind of "recipe" that they can be reused in other games (e.g., path finding, laser beams, etc.)
+- I also consider ways to extend the tag system to bring it closer to actual object attributes.
+
+### Editing
+
+- Tooltips and fix suggestions for error messages in the editor (in addition to the console).
+- Contextual menus/tooltips to provide information about an identifier and related commands such as jumping to its definition, clone, add to a property, etc.
+- Split the editor in multiple tabs for specific sections, use dedicated editors for sprites, possibly also for rules, promote the level editor as the main representation of levels instead of the textual representation.
+- Modifying a palette should be doable with color pickers and the effect should be visible in the level editor in real time.
+- Do something about sounds (and music): allow for audio files import and plugins for more sophisticated sound generators (including jsfxr).
+- Add support to record a sequence of inputs and replay it, and use this system to attach unit tests to levels.
+
+### Engine
+
+Events:
+- Add support for animation of objects being created/destroyed/moved (the later may need to extend the syntax to keep track of objects on both sides of the rules) and animation loops (without having to write rules for them or to enable `real_time`).
+- Support for game music and alteration of music related to in-game events.
+- Support for javascript callbacks on some events.
+- Support for multiple action buttons triggering different types of actions.
+- Support for mouse-based games.
+- Support for "autoplay" events, sequences of inputs automatically played at the beginning or end of some levels, or on specific events.
+
+Grids:
+- Support for bi-dimensional patterns in rules (which is another reason why an editor dedicated to rules would be desirable).
+- Actually, support for different grid topologies (e.g., hexagonal), and for having border around cells that occupy space and can hold dedicated sprites.
+- Also, diagonal moves.
+- Support for overworlds and open worlds.
+- Support for detection of level borders in the rules.
+
+Rendering:
+- Support for multiple grids in a same game, e.g. a level/world grid and an inventory grid.
+- Support for layers rendered with a constant offset (useful for cast shadows or 3D effects).
+
+Debugging:
+- Add a real rule debugger?
+- Allow to name rules for easier reading of verbose_logging output?
+
+Rigid bodies and complex physics:
+- objects should be able to appear in multiple collision layers for collision detection, but rendered at the highest level only.
+- Get rid of the `rigid` keyword and replace it with something more useful and understandable. One possibility would be a set of keywords to match intents to move that have been canceled because of collisions, but that is probably not enough.
+- Provide support for linked object, e.g. a button and the door it opens, then two ends of a teleporter, etc.
+
+Others:
+- Have a section for rules that should only be applied once when the level is loaded, and apply these rules in the level editor when the level is edited (so that rules that add graphical details also add them when the level is edited).
+- Provide means to customize the level editor to better fit the game logic (e.g. with special rules and objects).
+- Some games may benefit from more advanced usages of the undo feature (for instance, like the "trial mode" in the puzz.link interface, or commands like "trackback to when I was there").
+
+### Code
+
+- Plugin interface to make it easier to add new features without having to fork the project, and to allow game creators to select the features they need.
+- Rewrite the parser using more generic parsing functions instead of ad hoc ones, so that it would make it easier to add new expressions in the language through forks or plugins.
