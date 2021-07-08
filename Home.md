@@ -179,6 +179,13 @@ You can use `shift:{direction}` to cycle the pixels of the sprite in the given d
 
 You can write multiple transformations separated with spaces, they will be applied in the same order.
 
+## Other additions
+
+Sprites of any size are accepted, but currently all sprites need to have the same size, defined in the preamble with:
+
+    sprite_size {width}x{height}
+
+
 # Interface and workflow improvements
 
 ## Text editor
