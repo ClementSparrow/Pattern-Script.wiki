@@ -215,7 +215,7 @@ Two very useful features when there are transparent objects:
 
 - The puzzlescript.net website, and especially the gallery, is not supported anymore.
 - GitHub logging is slightly more complicated but should still do the work.
-- Game export is currently broken. I'm working on it. The reason is that I want to avoid having to run scripts each time I make a modification on the javascript files. I also want to export smaller games by pre-parsing them instead of putting the source code (with all its comments) in the game.
+- Game export is currently less good than in vanilla PuzzleScript because it does no minification of javascript/CSS or similar optimizations allowed by the inliner. The reason is that I want to avoid having to run scripts each time I make a modification on the javascript files, and because I want to add support for plugins, which would interact poorly with the inliner. I also want to export smaller games by pre-parsing them instead of putting the source code (with all its comments) in the game.
 
 ## Planned features
 
