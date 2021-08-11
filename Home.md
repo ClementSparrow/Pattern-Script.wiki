@@ -181,9 +181,21 @@ You can write multiple transformations separated with spaces, they will be appli
 
 ## Other additions
 
+### Any sprite size
+
 Sprites of any size are accepted, but currently all sprites need to have the same size, defined in the preamble with:
 
     sprite_size {width}x{height}
+
+### Directions on randomly generated objects
+
+It is now possible to write things like:
+
+    [ action Player ] -> [ right random Player ]
+
+Or even, for randomness lovers:
+
+    [ action Player ] -> [ randomdir random Player ]
 
 
 # Interface and workflow improvements
