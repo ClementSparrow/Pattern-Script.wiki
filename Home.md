@@ -197,6 +197,10 @@ Or even, for randomness lovers:
 
     [ action Player ] -> [ randomdir random Player ]
 
+Obviously, it helps making animation by randomizing elements (fire, wind, lava, grass...) without entering an infinite loop:
+
+    [ stationary Lava ] -> [ action random Lava ] ("action" is considered being a kind of movement for "stationary")
+
 
 # Interface and workflow improvements
 
