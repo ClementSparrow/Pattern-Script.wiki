@@ -225,6 +225,9 @@ Two very useful features when there are transparent objects:
 
 - new "save on cloud / update cloud" button to save the game as a private gist.
 
+
+# New features for the games
+
 ## Improved Game Menus
 
 Games now have a real pause menu that is distinct from the title screen. You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
