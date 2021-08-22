@@ -225,13 +225,17 @@ Two very useful features when there are transparent objects:
 
 - new "save on cloud / update cloud" button to save the game as a private gist.
 
+## Pause menu
+
+Yeah, games now have a real pause menu that is distinct from the title screen! You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
+
 # Broken, planned, and investigated features
 
 ## Broken features
 
 - The puzzlescript.net website, and especially the gallery, is not supported anymore.
 - GitHub logging is slightly more complicated but should still do the work.
-- Game export is currently less good than in vanilla PuzzleScript because it does no minification of javascript/CSS or similar optimizations allowed by the inliner. The reason is that I want to avoid having to run scripts each time I make a modification on the javascript files, and because I want to add support for plugins, which would interact poorly with the inliner. I also want to export smaller games by pre-parsing them instead of putting the source code (with all its comments) in the game.
+- Game export is currently less good than in vanilla PuzzleScript because it does no minification of javascript/CSS or similar optimizations allowed by the inliner. The good news is that I have worked A LOT on reducing the code size, to the point where exported Pattern:Script games where almost the same size than exported PuzzleScript games (but since, increpare also optimized the code size a little). The reason I do not minify the code is that I want to avoid having to run scripts each time I make a modification on the javascript files, and because I want to add support for plugins, which would interact poorly with the inliner. I also want to export smaller games by pre-parsing them instead of putting the source code (with all its comments) in the game.
 
 ## Planned features
 
@@ -242,7 +246,7 @@ Note: the distinction between planned and investigated features is not exactly a
 - add a `PALETTE` section and/or commands to copy palettes from other objects.
 - add support for alpha channels in sprite colors
 - extend the `...` syntax as proposed here: https://github.com/increpare/PuzzleScript/pull/218/commits
-- extend the `message` syntax to add dimensions and position of a message box.
+- extend the `message` syntax to add dimensions and position of a message box, alignment and color of text.
 
 ### Editors
 
