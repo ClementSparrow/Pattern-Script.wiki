@@ -221,13 +221,15 @@ Two very useful features when there are transparent objects:
 - the `verbose_logging` keyword in the preamble of the game is ignored and replaced with a toggle button in the top-left corner of the console.
 - When verbose logging is active, it will show the direction and rule parameters of the rules that are applied, as well as the coordinates of the cells that are matched (the coordinate of the first cell in each bracket of the rule). Hovering a cell coordinate with the mouse highlights the corresponding cell in the editor.
 
-## GitHub integration
+## GitHub Integration
 
 - new "save on cloud / update cloud" button to save the game as a private gist.
 
-## Pause menu
+## Improved Game Menus
 
-Yeah, games now have a real pause menu that is distinct from the title screen! You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
+Games now have a real pause menu that is distinct from the title screen. You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
+
+Also, you can now define `title_color`, `author_color`, and `keyhint_color` to give more colors to your menus.
 
 # Broken, planned, and investigated features
 
