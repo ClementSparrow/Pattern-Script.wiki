@@ -184,12 +184,6 @@ You can write multiple transformations separated with spaces, they will be appli
 
 == Other additions ==
 
-=== Any sprite size ===
-
-Sprites of any size are accepted, but currently all sprites need to have the same size, defined in the preamble with:
-
-    sprite_size {width}x{height}
-
 === Directions on randomly generated objects ===
 
 It is now possible to write things like:
@@ -203,6 +197,26 @@ Or even, for randomness lovers:
 Obviously, it helps making animation by randomizing elements (fire, wind, lava, grass...) without entering an infinite loop:
 
     [ stationary Lava ] -> [ action random Lava ] ("action" is considered being a kind of movement for "stationary")
+
+
+
+= New features for games =
+
+== Any sprite size ==
+
+Sprites of any size are accepted, but currently all sprites need to have the same size, defined in the preamble with:
+
+    sprite_size {width}x{height}
+
+
+== Improved Game Menus ==
+
+Games now have a real pause menu that is distinct from the title screen. You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
+
+Also, you can now define <code>title_color</code>, <code>author_color</code>, and <code>keyhint_color</code> to give more colors to your menus.
+
+
+
 
 
 = Interface and workflow improvements =
@@ -229,13 +243,7 @@ Two very useful features when there are transparent objects:
 * new "save on cloud / update cloud" button to save the game as a private gist.
 
 
-= New features for the games =
 
-== Improved Game Menus ==
-
-Games now have a real pause menu that is distinct from the title screen. You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
-
-Also, you can now define <code>title_color</code>, <code>author_color</code>, and <code>keyhint_color</code> to give more colors to your menus.
 
 = Broken, planned, and investigated features =
 
