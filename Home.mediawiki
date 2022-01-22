@@ -148,7 +148,26 @@ Because the mapping <code>OpposedPolarity</code> is defined as:
     Positive Negative -> Negative Positive
 
 
-== Sprite copy and transformations ==
+== Defining Sprites ==
+
+A few features ave been added to help creating better graphics:
+
+* Sprites of arbitrary sizes allow making games with pseudo-3D graphics and ease the creation of smaller (objects held in hand) and bigger (bosses) sprites.
+* An object's sprite can be copied from another object, which avoids boring copy/paste operations with the possible associated mistakes, and makes the code shorter and clearer.
+* Sprites can be defined by transformations of a base sprite, such as mirroring or rotating them
+* And all this is compatible with the mechanisms of tag expansion and tag mappings, which helps creating animations and other families of related sprites (e.g., the four possible orientations of an avatar viewed from above).
+
+=== Sprites of arbitrary size ===
+
+Sprites do not have to be 5x5 anymore: you can give a sprite matrix of any dimensions, it does not even have to be a rectangle (pro tip: if you have an empty horizontal line in a sprite, now you can just put a single <code>.</code> in that line).
+
+Sprites will be rendered aligned with their bottom-left corner on the bottom-left corner of the cell they are in, although this can be changed with <code>translate</code> transformations (see below). Pro tip: if a sprite is empty at the top, you don't have to fill it with fully transparent lines at the top!
+
+An important use of that feature is to make pseudo-3D rendering: since levels are rendered from top to bottom, you can have sprites that are taller than the cells and they will be drawn on top of the sprites on the row above them, creating a depth effect.
+
+Another important use of the feature is to make objects that are bigger than one cell: you just need one sprite instead of splitting your big boss into multiple sprites that will be rendered in each cell it covers. And if you want to animate such big sprites, it will make it even easier. You still need to have objects for the boss in all the cells it covers if you want to use the collision system, though.
+
+=== Sprite copy and transformations ===
 
 Another cool new feature is that you can define the sprite of an object as a copy of another, applying transformations to the sprite as you copy it.
 So for instance, a <code>Lava</code> sprite could be defined like this:
@@ -178,9 +197,11 @@ And there is a mapping giving the step n-1 from the step n:
 
 Here, I first defined the last step of the animation with a sprite (<code>Lava:Step5</code>), and then defined the other steps by shifting left the previous step. That's what the line <code>copy: Lava:PrevAnim5 shift:left</code> does. (It works because the objects are created in the order of the definition of the tags).
 
-You can use <code>shift:{direction}</code> to cycle the pixels of the sprite in the given direction, <code>-</code> and <code>|</code> for horizontal and vertical mirrors, and <code>rot:{direction}:{direction}</code> to rotate the sprite so that the first direction provided becomes the second direction after rotation. So, <code>rot:up:right</code> would define a 90° clockwise rotation, transforming an upward axis into a rightward one.
+You can use <code>translate:{direction}:{amount}</code> to translate the sprite of the given amount of pixels in the given direction, <code>shift:{direction}</code> to cycle the pixels of the sprite in the given direction, <code>-</code> and <code>|</code> for horizontal and vertical mirrors, and <code>rot:{direction}:{direction}</code> to rotate the sprite so that the first direction provided becomes the second direction after rotation. So, <code>rot:up:right</code> would define a 90° clockwise rotation, transforming an upward axis into a rightward one.
 
-You can write multiple transformations separated with spaces, they will be applied in the same order.
+You can write multiple transformations separated with spaces or new lines, they will be applied in the order you list them.
+
+Transformations can be given directly after a sprite matrix specification, not only after a <code>copy:</code> instruction. This is typically used to avoid providing the N bottom lines of the sprite, using a <code>translate:up:{N}</code> transformation instead.
 
 == Other additions ==
 
