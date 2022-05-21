@@ -219,6 +219,9 @@ Obviously, it helps making animation by randomizing elements (fire, wind, lava, 
 
     [ stationary Lava ] -> [ action random Lava ] ("action" is considered being a kind of movement for "stationary")
 
+=== Changing the volume of individual sound effects ===
+
+It's all in the section title, and [https://clementsparrow.github.io/Pattern-Script/src/Documentation/sounds.html in the (updated) documentation].
 
 
 = New features for games =
