@@ -167,6 +167,10 @@ An important use of that feature is to make pseudo-3D rendering: since levels ar
 
 Another important use of the feature is to make objects that are bigger than one cell: you just need one sprite instead of splitting your big boss into multiple sprites that will be rendered in each cell it covers. And if you want to animate such big sprites, it will make it even easier. You still need to have objects for the boss in all the cells it covers if you want to use the collision system, though.
 
+Another use case is to display textual instructions (draw the text in a single sprite) graphical hints, etc. Anything that you may want to display over the normal game grid. (See Tapaban by Menderbug.)
+
+The feature is best used with another new feature, which is collision layer groups and rendering directions: see the [https://clementsparrow.github.io/Pattern-Script/src/Documentation/collisionlayers.html updated documentation].
+
 === Sprite copy and transformations ===
 
 Another cool new feature is that you can define the sprite of an object as a copy of another, applying transformations to the sprite as you copy it.
