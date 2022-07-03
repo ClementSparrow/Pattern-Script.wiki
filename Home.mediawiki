@@ -13,6 +13,10 @@ __TOC__
 
 = Additions to the language =
 
+== Order of sections ==
+
+This is a simple quality of life feature: sections can now be split in multiple parts and written in any order. The declaration of something should still precede its use, though.
+
 == Rule parameters ==
 
 This new feature solves a very common PuzzleScript issue, but also brings more possibilities when used in conjunction with tags and mappings. So, let's say you have defined a "property" like that:
@@ -58,7 +62,7 @@ The next addition is ''tags''. It's basically a way to make object attributes, o
 
 === Declaring tags ===
 
-You declare them in a <code>TAGS</code> section (by the way, sections can now be written in any order and split in multiple parts)
+You declare them in a <code>TAGS</code> section.
 So something like:
 
     TAGS
