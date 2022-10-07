@@ -15,7 +15,7 @@ __TOC__
 
 == Order of sections ==
 
-This is a simple quality of life feature: sections can now be split in multiple parts and written in any order. The declaration of something should still precede its use, though.
+This is a simple quality of life feature: sections can now be split in multiple parts and written in any order. The declaration of something should still precede its use, though. See [[Section Order Tricks|some tricks using this feature]].
 
 == Rule parameters ==
 
@@ -24,7 +24,7 @@ This new feature solves a very common PuzzleScript issue, but also brings more p
     LEGEND
     Color = Blue or Yellow
 
-and you want to create a rule that deletes two nearby identical colors. You may think about such a rule like that:
+and you want to create a rule that deletes two nearby identical colors. You may think this rule is something like that:
 
     [ Color | Color ] -> [ | ]
 
@@ -35,7 +35,7 @@ But PuzzleScript would actually expand individually the properties in each cell,
     + [ Yellow | Blue ] -> [ | ]
     + [ Yellow | Yellow ] -> [ | ]
 
-...which obviously does not do what you want. In that case, PuzzleScript helps you dealing with the most painful case by allowing you to write a single rule instead of four. But it does not provide any help with the slightly less painful case where you need to write the two rules yourself, like that:
+...which obviously don't do what you want. In that case, PuzzleScript helps you dealing with the most painful case by allowing you to write a single rule instead of four. But it does not provide any help with the slightly less painful case where you need to write the two rules yourself, like that:
 
     [ Blue | Blue ] -> [ | ]
     + [ Yellow | Yellow ] -> [ | ]
