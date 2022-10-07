@@ -91,6 +91,23 @@ And <code>Player:Charge</code> gets automatically declared as a property too, i.
 
     Player:Charge = Player:Positive or Player:Negative or Player:Neutral
 
+Remember that <code>directions</code> is a predefined tag class, so if you want to have an object that has an associated direction, just write something like this:
+
+    Rocket:directions
+    red
+
+Instead of:
+
+    Rocket:up
+    red
+     
+    Rocket:right
+    red
+    ...
+
+If you add a sprite in this declaration, all four variants of the rocket will use that sprite, but we will see soon the amazing technique of transforming that base sprite in different ways for each object (for instance, rotating the sprite so that the rocket points in the right direction).
+
+(The following paragraph may get deprecated soon. Instead, the latest declaration of an identifier would always overwrite things from previous declarations.)
 There are a few subtleties. First, <code>Player:Charge</code> declares all three types of players but marks them as implicitly declared, so that you can redeclare them explicitly after that. The goal is that you can provide a default palette and sprite for <code>Player:Charge</code>, then change the palette and sprite for a specific player object. You can also do the opposite: declare first an object like <code>Player:up</code> then use the builtin <code>directions</code> tag class to declare <code>Player:directions</code>. In an implicit declaration like that, the objects that have already been declared explicitly will not be redeclared. It is useful if you want to create the sprites for some direction of the player by copying and rotating the sprite for <code>Player:up</code> (see below for the copying of sprites).
 
 
