@@ -284,6 +284,12 @@ Sprites of any size are accepted, but currently all sprites need to have the sam
     sprite_size {width}x{height}
 
 
+== Rendering groups and rendering directions ==
+
+See the [https://clementsparrow.github.io/Pattern-Script/src/Documentation/collisionlayers.html updated documentation].
+This can be useful to correctly render objects that extend out of their cell, without being overwritten by nearby objects. In particular, for perspective effects.
+
+
 == Improved Game Menus ==
 
 Games now have a real pause menu that is distinct from the title screen. You can really pause the game and resume it without having to restart the level or restart from the last checkpoint!
