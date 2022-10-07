@@ -131,14 +131,29 @@ It will generate three collisions layers (one for each value of <code>Charge</co
 
 == Mappings ==
 
-Mapping are some kind of simple functions that work on tags or objects. You declare them in a <code>MAPPINGS</code> section with a syntax like that:
+Mapping are some kind of simple functions that work on tags or objects.
+
+=== Declaring mappings ===
+
+You declare mappings in a <code>MAPPINGS</code> section with a syntax like that:
 
     Polarity => OpposedPolarity
     Positive Negative -> Negative Positive
 
-Here we declare a mapping named <code>OpposedPolarity</code> that maps the tags in the <code>Polarity</code> tag class to their opposites. The second line gives the mapping value by value.
+Here, we declare a mapping named <code>OpposedPolarity</code> that maps the tags in the <code>Polarity</code> tag class to their opposites. The second line gives the mapping value by value.
 
 We can also declare mappings that map a set of objects onto another, but that has not been much tested currently.
+
+Note that mappings can map tags to tag classes, and this is a very useful advanced technique. For instance, the predefined mappings <code>perpendicular</code> and </parallel> could be defined manually like that:
+
+    directions => parallel
+    up down right left -> vertical vertical horizontal horizontal
+     
+    directions => perpendicular
+    up down right left -> horizontal horizontal vertical vertical
+
+
+=== Using mappings ===
 
 You use mappings in rules (and a few other places) like that:
 
@@ -152,7 +167,7 @@ So if you have a rule like:
 It will be expanded into the two rules:
 
     [ Crate:Positive | Crate:Positive ] -> [ < Crate:Positive | > Crate:Positive ]
-    [ Crate:Negative | Crate:Negative ] -> [ < Crate:Negative | > Crate:Negative ]
+    + [ Crate:Negative | Crate:Negative ] -> [ < Crate:Negative | > Crate:Negative ]
 
 The expansion of rules with rule parameters writes a new rule for every value of the parameter and replaces all occurrences of the parameter name in the rule by its value. Mappings build on top of this expansion mechanism: the name of a mapping can be used instead of the name of the parameter, and it will be replaced by the value associated to the parameter's value in the mapping. So the rule:
 
@@ -167,6 +182,17 @@ Because the mapping <code>OpposedPolarity</code> is defined as:
 
     Polarity => OpposedPolarity
     Positive Negative -> Negative Positive
+
+=== Mappings of rule direction ===
+
+Remember that in Pattern:Script, the rule direction is just one expansion parameter like others, and that the relative directions <code>></code>, <code><</code>, <code>v</code>, <code>^</code> are predefined mappings for <code>directions</code>, as well as <code>perpendicular</code> and <code>parallel</code>! So you can very well do things like:
+
+    (the player faces the direction of the key pressed)
+    [ > Player:directions ] -> [ > Player:> ]
+      
+    (the player can push wheelchairs only when it's behind them and facing them)
+    [ > Player:> | WheelChair:> ] -> [ > Player:> | > WheelChair:> ]
+
 
 
 == Defining Sprites ==
