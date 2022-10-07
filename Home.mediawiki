@@ -53,7 +53,7 @@ Note that rule directions in vanilla PuzzleScript can be understood as a special
 would be extended as:
 
     left [ Object1 | Object2 ] -> [ | ]
-    right [ Object1 | Object2 ] -> [ | ]
+    + right [ Object1 | Object2 ] -> [ | ]
 
 
 == Tags ==
