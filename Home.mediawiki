@@ -190,7 +190,7 @@ Remember that in Pattern:Script, the rule direction is just one expansion parame
     (the player faces the direction of the key pressed)
     [ > Player:directions ] -> [ > Player:> ]
       
-    (the player can push wheelchairs only when it's behind them and facing them)
+    (players can push wheelchairs only when they face one, standing behind it)
     [ > Player:> | WheelChair:> ] -> [ > Player:> | > WheelChair:> ]
 
 
