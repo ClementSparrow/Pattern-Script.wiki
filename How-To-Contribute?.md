@@ -1,0 +1,1 @@
+This is a page to explain the process of contributing to Pattern:Script, practically. If you're here to contribute, thanks a lot! You may also be interested in reading the page [[What To Contribute?]]
