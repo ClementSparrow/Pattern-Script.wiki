@@ -1,1 +1,1 @@
-This is a page to orient contribution efforts toward the most needed and most easily implemented features. If you're here to contribute, thanks a lot!
+This is a page to orient contribution efforts toward the most needed and most easily implemented features. If you're here to contribute, thanks a lot! You may also be interested in reading the page [[How To Contribute?]]
